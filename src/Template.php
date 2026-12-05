@@ -206,7 +206,7 @@ class Template
 	 *	@return		string
 	 *	@throws		ReflectionException
 	 */
-	public static function renderString( string $string, array $elements = [], string $fileName = NULL ): string
+	public static function renderString( string $string, array $elements = [], ?string $fileName = NULL ): string
 	{
 		$template				= new self();
 		$template->template		= $string;
@@ -474,7 +474,7 @@ class Template
 	 */
 	public function getTaggedComment( string $tag, bool $xml = TRUE ): ?string
 	{
-		if( FALSE !== preg_match( '/<%--'.$tag.'(.*)--%>/sU', $this->template, $tag ) )
+		if( 1 === preg_match( '/<%--'.$tag.'(.*)--%>/sU', $this->template, $tag ) )
 			return $xml ? $tag[0] : $tag[1];
 		return NULL;
 	}

@@ -2,10 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.7.0] - Unreleased
 
 ### Bug Fixes
 - **`addElement` null type hint**: Added `null` to the union type hint for `$element` parameter (`string|int|float|array|object|null`) — the underlying `add()` method always handled null values by skipping them, but the type hint was missing, causing type errors when passing null
+- **PHP 8.5 compatibility**: Explicitly marked `renderString()`'s optional file name as nullable and fixed unmatched regular-expression handling in `getTaggedComment()`
+
+### Changed
+- **PHP requirement**: Raised the minimum PHP version to 8.5 and updated the PHPStan target accordingly
+- **Common dependency**: Updated the requirement to CeusMedia Common 1.2.x
 
 ## [0.6.1] - 2026-11-14
 
